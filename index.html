@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Tạo số ngẫu nhiên</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f2f4f8;
+  display: flex;
+  justify-content: center;
+}
+
+/* App container */
+.app {
+  width: 100%;
+  max-width: 390px;
+  background: #f2f4f8;
+  display: flex;
+  flex-direction: column;
+
+  /* Viền app */
+  border: 2px solid #e0e0e0;
+  border-radius: 26px;
+
+  /* Hiệu ứng nổi */
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.18),
+    inset 0 0 0 1px rgba(255,255,255,0.6);
+
+  overflow: hidden;
+}
+
+
+/* Header giống mobile app */
+.header {
+  padding: 18px 16px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #4facfe, #00c6ff);
+  color: #fff;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+
+/* Content */
+.content {
+  padding: 20px 16px;
+  flex: 1;
+}
+
+/* Card */
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+label {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 6px;
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4facfe;
+}
+
+/* Button */
+button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 16px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #4facfe, #00c6ff);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Result */
+.result {
+  margin-top: 20px;
+  padding: 20px;
+  text-align: center;
+  font-size: 40px;
+  font-weight: 700;
+  color: #000;
+  background: #f5f9ff;
+  border-radius: 16px;
+  transition: transform 0.25s ease;
+}
+
+.result.active {
+  transform: scale(1.08);
+}
+
+.error {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 14px;
+  color: #ff3b30;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <div class="header">Tạo số ngẫu nhiên</div>
+
+  <div class="content">
+    <div class="card">
+      <div class="field">
+        <label>Số nhỏ nhất</label>
+        <input type="number" id="min" placeholder="Ví dụ: 1">
+      </div>
+
+      <div class="field">
+        <label>Số lớn nhất</label>
+        <input type="number" id="max" placeholder="Ví dụ: 100">
+      </div>
+
+      <button onclick="generateRandom()">Tạo số</button>
+
+      <div class="result" id="result">—</div>
+      <div class="error" id="error"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function generateRandom() {
+  const min = Number(document.getElementById('min').value);
+  const max = Number(document.getElementById('max').value);
+  const resultEl = document.getElementById('result');
+  const errorEl = document.getElementById('error');
+
+  errorEl.textContent = '';
+  resultEl.textContent = '—';
+
+  if (isNaN(min) || isNaN(max)) {
+    errorEl.textContent = 'Vui lòng nhập đủ Min và Max';
+    return;
+  }
+
+  if (min > max) {
+    errorEl.textContent = 'Min phải nhỏ hơn hoặc bằng Max';
+    return;
+  }
+
+  const random = Math.floor(Math.random() * (max - min + 1)) + min;
+  resultEl.textContent = random;
+
+  resultEl.classList.remove('active');
+  void resultEl.offsetWidth;
+  resultEl.classList.add('active');
+}
+</script>
+</body>
+</html>
